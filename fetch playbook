@@ -1,0 +1,13 @@
+---
+- name: copy from managed hosts
+  hosts: all
+  tasks: 
+    - name: copy a file 
+      fetch:
+        src: "{{item}}"
+        dest: /home/student/clt1/ipsr
+      loop: 
+        - /etc/passwd
+        - /etc/shadow
+        - /etc/hosts
+        - /boot/grub2/grub.cfg
